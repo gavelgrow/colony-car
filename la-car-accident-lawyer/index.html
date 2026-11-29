@@ -12,8 +12,8 @@
 <meta name="description" content="Design mockup for Colony Law's Los Angeles car accident landing page. Not live.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../assets/site.css?v=1129094557">
 <style>
 /* ---------- System ----------
    Spacing scale: 4 8 12 16 24 32 48 72 112. One typeface. Ink on paper, one gold mark.
@@ -32,7 +32,7 @@
 }}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding:96px 0 112px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--f);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;hanging-punctuation:first;padding-bottom:72px;position:relative}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--f);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;hanging-punctuation:first;padding-bottom:calc(76px + env(safe-area-inset-bottom));position:relative}
 @media(min-width:900px){body{padding-bottom:0}}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -45,10 +45,10 @@ p{margin:0 0 1em;text-wrap:pretty}
 .nb{white-space:nowrap}
 /* mock chrome (not part of the page) */
 .mockbar{background:#0A0D10;color:#9aa3ad;font:400 .78rem/1.3 var(--f);padding:8px 16px;display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
-.mockbar button{font:600 .78rem/1 var(--f);color:#fff;background:transparent;border:1px solid #4A535C;border-radius:999px;padding:7px 14px;cursor:pointer;min-height:32px}
+.mockbar button{font:600 .78rem/1 var(--f);color:#fff;background:transparent;border:1px solid #4A535C;border-radius:999px;padding:7px 16px;cursor:pointer;min-height:44px}
 .mockbar button[aria-pressed=true]{background:#C9A24A;border-color:#C9A24A;color:#0E1114}
 /* header */
-.top{background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}
+.top{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
 .top>.wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
 .top img{height:34px;width:auto}
 @media(prefers-color-scheme:light){.top img,footer img.lt{filter:invert(1)}}
@@ -370,7 +370,7 @@ footer .foot{max-width:1180px}
  .copy h1,.copy .sub,.copy .ask{animation:rise .8s var(--ease) both}
  .copy .sub{animation-delay:.07s}.copy .ask{animation-delay:.14s}
  .photo img{animation:settle 1.4s var(--ease) both}
- @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+ @keyframes rise{from{transform:translateY(10px)}to{transform:none}}
  @keyframes settle{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -385,16 +385,16 @@ footer .foot{max-width:1180px}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="mockbar" role="note"><span>Design mockup, Version A. Not live. The form sends nothing.</span><button id="notesBtn" type="button" aria-pressed="false">Show design notes</button></div>
+<div class="mockbar" role="note"><span>Design mockup, Version A. Not live. The form sends nothing.</span><button id="notesBtn" type="button" aria-pressed="false">Show note pins</button></div>
 <header class="top"><div class="wrap">
- <a class="logo" href="../" aria-label="Colony Law home"><img src="../assets/colony-logo-full-white.png" alt="Colony Law" width="1817" height="348"></a>
+ <a class="logo" href="../" aria-label="Colony Law home"><img src="../assets/colony-logo-560.webp" alt="Colony Law" width="560" height="107"></a>
  <nav id="site-nav" class="nav" aria-label="Main"><div class="wrap"><ul class="top-list">
   <li class="grp"><span class="lbl">Practice areas</span><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-pa">Practice areas<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button><ul class="dd" id="dd-pa"><li><a href="../la-car-accident-lawyer/" aria-current="page">Car accidents in Los Angeles<small>Crashes on LA streets and freeways, including Uber and Lyft</small></a></li><li><a href="../la-truck-accident-lawyer/">Truck accidents<small>Semis, 18-wheelers, delivery and port trucks</small></a></li><li><a href="../los-angeles-slip-and-fall-lawyer/">Slip and fall<small>Unsafe stores, stairs, walkways and parking lots</small></a></li><li><a href="../los-angeles-personal-injury-lawyer/">Personal injury in Los Angeles<small>Every kind of injury claim, anywhere in LA</small></a></li><li><a href="../beverly-hills-personal-injury-lawyer/">Beverly Hills personal injury<small>Served from our office on South Robertson Blvd</small></a></li><li><a href="../car-accidents/">Car accident claims in California<small>What a claim covers, deadlines and fault</small></a></li></ul></li>
   <li class="grp"><span class="lbl">Attorneys</span><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-at">Attorneys<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button><ul class="dd" id="dd-at"><li><a href="../attorneys/">All attorneys<small>The people who handle your case</small></a></li><li><a href="../kevin-k-javidzad/">Kevin K. Javidzad<small>Founder and Managing Attorney</small></a></li><li><a href="../ronen-nahouray/">Ronen Nahouray<small>Attorney, Of Counsel</small></a></li><li><a href="../diamo-dokhanian/">Diamo Dokhanian<small>Trial Attorney, Of Counsel</small></a></li></ul></li>
   <li class="grp"><span class="lbl">The firm</span><ul><li class="m-only"><a href="../">Home</a></li><li><a href="../about-us/">About us</a></li><li><a href="../contact-us/">Contact us</a></li></ul></li>
   <li class="grp cta-row"><a class="btn" href="tel:+18662656699">Call (866)&#8239;265-6699</a><a class="btn ghost" href="../contact-us/">Free case review</a></li>
  </ul></div></nav>
- <div class="hdr-r"><a class="tel" href="tel:+18662656699"><i>Call now</i>(866)&#8239;265-6699</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h12"/></svg><span>Menu</span></button></div>
+ <div class="hdr-r"><a class="tel" href="tel:+18662656699"><i>Call now</i>(866)&#8239;265-6699</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg class="ic-m" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h12"/></svg><svg class="ic-x" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg><span>Menu</span></button></div>
 </div></header>
 
 <main id="main">
@@ -418,26 +418,22 @@ footer .foot{max-width:1180px}
     <ul class="proof" id="n-proof"><li><b>4.9 on Google</b>, 175+ reviews</li><li>Spanish-speaking intake staff</li></ul>
    </div>
  </div>
- <figure class="team" id="n-photo"><figcaption><b>The Colony Law team</b>Kevin K. Javidzad, Managing Attorney, leads it.</figcaption><img src="../assets/team.webp" alt="The Colony Law team, standing together" width="1024" height="442"></figure>
+ <figure class="team" id="n-photo"><figcaption><b>The Colony Law team</b>Kevin K. Javidzad, Managing Attorney, leads it.</figcaption><img src="../assets/team.webp" srcset="../assets/team-640.webp 640w, ../assets/team.webp 1024w" sizes="(min-width:900px) 880px, 100vw" alt="The Colony Law team, standing together" width="1024" height="442"></figure>
 </section>
 
 <section class="ins" aria-labelledby="h-ins">
  <div class="wrap ins-grid">
   <div class="ins-lead">
    <h2 class="h2" id="h-ins">Talk to us before you talk to their insurer.</h2>
-   <p class="lead">Insurers often start investigating quickly. A free review helps you understand where you stand before you:</p>
+   
    <a class="btn light" href="#review">Get my free case review</a>
   </div>
   <div class="ins-body">
    <ol class="moments">
     <li><span class="n">01</span><span class="t">give a recorded statement</span></li>
-    <li><span class="n">02</span><span class="t">sign a release or accept a repair number</span></li>
+    <li><span class="n">02</span><span class="t">sign a release</span></li>
     <li><span class="n">03</span><span class="t">settle your injury claim</span></li>
    </ol>
-   <figure class="why">
-    <img src="../assets/kevin.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
-    <figcaption><b>Kevin K. Javidzad</b><span>Managing Attorney, Colony Law</span><p>Kevin handled complex business disputes at a Century City firm before focusing on personal injury. There he saw how corporations and insurers evaluate liability and financial exposure.</p></figcaption>
-   </figure>
   </div>
  </div>
 </section>
@@ -446,36 +442,23 @@ footer .foot{max-width:1180px}
  <div class="wrap">
   <h2 class="h2 mid" id="h-how">What happens next</h2>
   <ol class="steps3">
-   <li class="st you"><span class="who">You</span><h3>You call or leave your number</h3><p>It takes under a minute.</p></li>
-   <li class="st us"><span class="who">Colony Law</span><h3>We review and call you</h3><p>Our team reviews what you shared and talks through your options.</p></li>
-   <li class="st you last"><span class="who">You</span><h3>You decide</h3><p>You choose whether to hire us. If you do, we deal with the insurance company so you can focus on recovering.</p></li>
+   <li class="st you"><span class="who">You</span><h3>You call or leave your number</h3></li>
+   <li class="st us"><span class="who">Colony Law</span><h3>We review and call you</h3></li>
+   <li class="st you last"><span class="who">You</span><h3>You decide</h3></li>
   </ol>
-  <div class="more" role="group" aria-labelledby="h-say">
-   <span class="stem" aria-hidden="true"></span>
-   <h4 id="h-say">When you call, tell us three things</h4>
-   <p class="ok">That is enough to start. You do not need your documents, and it is fine if you do not know the details yet.</p>
-   <ol class="tell">
-    <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><b>Where it happened</b><span class="s">Even just a cross street</span></li>
-    <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-5.5 4 11 2.3-5.5H21"/></svg></span><b>What hurts</b><span class="s">Even if it seems small</span></li>
-    <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v11H9.5L5 20.5v-4H4z"/></svg></span><b>Whether the other driver’s insurer has already contacted you</b></li>
-   </ol>
-   <a class="say-call" href="tel:+18662656699"><small>Call Colony Law</small>(866)&#8239;265-6699</a>
-  </div>
  </div>
 </section>
 
 <section class="faq" aria-labelledby="h-faq">
  <div class="wrap faq-grid">
   <div class="faq-lead">
-   <h2 class="h2" id="h-faq">Questions drivers ask after a crash</h2>
-   <div class="areas"><b>Where we help</b><p>Crashes we handle: car, Uber and Lyft, motorcycle, truck, pedestrian and bicycle. Our office is in Los Angeles. We serve Los Angeles, Beverly Hills, Santa Monica, Culver City, Westwood, Pasadena and Long Beach. Consultations by phone or by appointment.</p></div>
+   <h2 class="h2" id="h-faq">Common questions</h2>
+   
   </div>
   <div class="faq-list">
-   <details name="faq" open><summary><span class="n">01</span><span class="q">Do I pay anything to start my case?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span></summary><div class="ans"><p>No. We work on a contingency fee, which means there is no attorney fee unless we win your case. Our fee is a percentage of your settlement or verdict. You are responsible for case costs we advance, such as medical record fees, even if there is no recovery. The fee agreement explains this before you sign.</p></div></details>
-   <details name="faq"><summary><span class="n">02</span><span class="q">Does sharing the blame end my claim?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span></summary><div class="ans"><p>No. In California, a driver who was partly at fault can still recover under pure comparative negligence. The amount is reduced by that driver’s percentage of fault.</p></div></details>
-   <details name="faq"><summary><span class="n">03</span><span class="q">What is the time limit after a car accident in Los Angeles?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span></summary><div class="ans"><p>For most car accident injury claims, California sets a two-year limit for filing a lawsuit, counted from the crash. There are exceptions. If a city, county or state agency was at fault, a written government claim has to be filed much sooner, within months. Ask about deadlines promptly.</p></div></details>
-   <details name="faq"><summary><span class="n">04</span><span class="q">What if I was in an Uber or Lyft crash?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span></summary><div class="ans"><p>Rideshare crashes can involve the driver’s personal policy and the coverage Uber or Lyft carries. Which one applies usually depends on whether the app was on and whether a ride was underway.</p></div></details>
-   <details name="faq"><summary><span class="n">05</span><span class="q">Can we do this in Spanish?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span></summary><div class="ans"><p>Yes. Our intake staff speak Spanish; they are not attorneys. Ask for Spanish when you call, or tell us when we contact you. <span lang="es">Nuestro personal de admisión habla español.</span></p></div></details>
+   <details name="faq" open><summary><span class="n">01</span><span class="q">Does sharing the blame end my claim?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span></summary><div class="ans"><p>No. Your recovery is reduced by your share of fault.</p></div></details>
+   <details name="faq"><summary><span class="n">02</span><span class="q">What is the time limit?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span></summary><div class="ans"><p>Usually two years from the crash. If a government agency was at fault, a written claim is due within months.</p></div></details>
+   <details name="faq"><summary><span class="n">03</span><span class="q">Can we do this in Spanish?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg></span></summary><div class="ans"><p>Yes. Our intake staff speak Spanish; they are not attorneys.</p></div></details>
   </div>
  </div>
 </section>
@@ -484,7 +467,7 @@ footer .foot{max-width:1180px}
  <div class="wrap close-grid">
   <div class="close-lead">
    <h2 id="h-close">Tell us what happened.</h2>
-   <p class="close-sub">There is no obligation, and contacting us does not create an attorney-client relationship.</p>
+   
   </div>
   <div class="close-act">
    <a class="ph" href="tel:+18662656699"><small>Call Colony Law</small>(866)&#8239;265-6699</a>
@@ -503,7 +486,7 @@ footer .foot{max-width:1180px}
 
 <footer class="site-foot">
  <div class="wrap">
-  <div class="ft-top"><img src="../assets/colony-logo-full-white.png" alt="Colony Law" width="1817" height="348" loading="lazy"><a class="ft-tel" href="tel:+18662656699">(866)&#8239;265-6699</a></div>
+  <div class="ft-top"><img src="../assets/colony-logo-560.webp" alt="Colony Law" width="560" height="107" loading="lazy"><a class="ft-tel" href="tel:+18662656699">(866)&#8239;265-6699</a></div>
   <nav class="ft-nav" aria-label="Footer">
    <div><h2>Practice areas</h2><ul><li><a href="../la-car-accident-lawyer/">Car accidents in Los Angeles</a></li><li><a href="../la-truck-accident-lawyer/">Truck accidents</a></li><li><a href="../los-angeles-slip-and-fall-lawyer/">Slip and fall</a></li><li><a href="../los-angeles-personal-injury-lawyer/">Personal injury in Los Angeles</a></li><li><a href="../beverly-hills-personal-injury-lawyer/">Beverly Hills personal injury</a></li><li><a href="../car-accidents/">Car accident claims in California</a></li></ul></div>
    <div><h2>Attorneys</h2><ul><li><a href="../attorneys/">All attorneys</a></li><li><a href="../kevin-k-javidzad/">Kevin K. Javidzad</a></li><li><a href="../ronen-nahouray/">Ronen Nahouray</a></li><li><a href="../diamo-dokhanian/">Diamo Dokhanian</a></li></ul></div>
@@ -518,7 +501,7 @@ footer .foot{max-width:1180px}
   <div class="ft-base"><span>&copy; 2026 Colony Law, P.C.</span><span>Privacy policy (linked at launch)</span></div>
  </div>
 </footer>
-<section class="rt" id="why" aria-labelledby="h-why">
+<details class="rt-d"><summary><span>Design notes</span></summary><section class="rt" id="why" aria-labelledby="h-why">
  <div class="wrap rt-wrap">
   <p class="rt-flag">A note for the review. This part isn’t on the real page. It’s here so you can see our thinking.</p>
   <h2 class="rt-h" id="h-why">Why we built it this way</h2>
@@ -579,7 +562,7 @@ footer .foot{max-width:1180px}
   <h3 class="rt-sub">How we’ll know it’s working</h3>
   <p class="rt-p">We’ll look at phone taps and form submissions per paid visit in Google Analytics, calls over 60 seconds in CallRail, and signed cases. With the paid click volume you have now, a clear answer takes a few weeks. Until then we’ll watch Clarity for the early signs: how far people scroll, how many leave right away, and how many tap to contact you.</p>
  </div>
-</section>
+</section></details>
 
 
 
@@ -592,7 +575,8 @@ footer .foot{max-width:1180px}
  function wire(o){
   var f=document.getElementById(o.f),n=document.getElementById(o.n),p=document.getElementById(o.p),done=document.getElementById(o.d);
   p.addEventListener('input',function(){var e=p.selectionStart===p.value.length;p.value=fmt(p.value);if(e)p.setSelectionRange(p.value.length,p.value.length)});
-  f.addEventListener('submit',function(e){e.preventDefault();
+  p.addEventListener('blur',function(){p.value=fmt(p.value)});p.addEventListener('input',function(){if(p.value.replace(/\D/g,'').replace(/^1/,'').length===10){document.getElementById(o.fp).classList.remove('bad')}});n.addEventListener('input',function(){if(n.value.trim())document.getElementById(o.fn).classList.remove('bad')});
+  f.addEventListener('submit',function(e){e.preventDefault();p.value=fmt(p.value);
    var okN=!!n.value.trim(),okP=p.value.replace(/\D/g,'').length===10;
    document.getElementById(o.fn).classList.toggle('bad',!okN);document.getElementById(o.fp).classList.toggle('bad',!okP);
    n.setAttribute('aria-invalid',okN?'false':'true');p.setAttribute('aria-invalid',okP?'false':'true');
@@ -606,7 +590,7 @@ footer .foot{max-width:1180px}
  wire({f:'lead2',n:'name2',p:'phone2',d:'done2',fn:'f2-name',fp:'f2-phone',dn:'dn2',dp:'dp2',r:'redo2'});
  /* sticky bar appears only when the first ask has scrolled away */
  var bar=document.querySelector('.bar'),t=document.getElementById('review');
- if(bar&&t&&'IntersectionObserver' in window){new IntersectionObserver(function(e){bar.classList.toggle('on',!e[0].isIntersecting)},{threshold:.01}).observe(t)}else if(bar)bar.classList.add('on');
+ /* sticky bar handled by assets/site.js */
 
  /* design notes (mock only): each decision, its evidence, and how strong that evidence is */
  var NOTES=[
@@ -627,10 +611,10 @@ footer .foot{max-width:1180px}
   pin.addEventListener('click',function(e){e.stopPropagation();if(open&&open.pop){open.pop.remove();open.pop=null}if(open===o){open=null;return}var pop=document.createElement('div');pop.className='pop';pop.setAttribute('role','note');var em=document.createElement('em');em.textContent=n[2];var b=document.createElement('b');b.textContent=(i+1)+'. '+n[1];var p=document.createElement('p');p.textContent=n[3];pop.append(em,b,p);document.body.appendChild(pop);o.pop=pop;open=o;place()});
   document.body.appendChild(pin);pins.push(o)});place()}
  function clear(){pins.forEach(function(o){o.pin.remove();if(o.pop)o.pop.remove()});pins=[];open=null}
- btn.addEventListener('click',function(){var on=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Hide design notes':'Show design notes';if(on)build();else clear()});
+ btn.addEventListener('click',function(){var on=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'Hide note pins':'Show note pins';if(on)build();else clear()});
  addEventListener('resize',function(){if(pins.length)place()});document.addEventListener('click',function(){if(open&&open.pop){open.pop.remove();open.pop=null;open=null}});
 })();
 </script>
-<script src="../assets/site.js" defer></script>
+<script src="../assets/site.js?v=1129094557" defer></script>
 </body>
 </html>

@@ -8,7 +8,8 @@
  }
  // desktop dropdown: close on outside click and Escape
  var dds=document.querySelectorAll('.nav details');
- document.addEventListener('click',function(e){dds.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});
+ function shut(e){dds.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})}
+ document.addEventListener('pointerdown',shut);document.addEventListener('click',shut); // iOS sends no click from plain page areas
  document.addEventListener('keydown',function(e){if(e.key==='Escape')dds.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus()}})});
  // mock forms
  function fmt(v){var d=v.replace(/\D/g,'');if(d.length&&d[0]==='1')d=d.slice(1);d=d.slice(0,10);if(d.length<4)return d;if(d.length<7)return '('+d.slice(0,3)+') '+d.slice(3);return '('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6)}
@@ -26,6 +27,6 @@
   done.querySelector('button').addEventListener('click',function(){done.classList.remove('show');f.hidden=false;p.focus();p.select()});
  });
  // sticky call bar on phones: show once the page hero is out of view
- var bar=document.querySelector('.bar[data-site]'),h=document.querySelector('.phero,.hero');
+ var bar=document.querySelector('.bar[data-site]'),h=document.querySelector('.phero,.hero,.splithero,.biohero,.lighthero');
  if(bar&&h&&'IntersectionObserver' in window){new IntersectionObserver(function(e){bar.classList.toggle('on',!e[0].isIntersecting)},{threshold:.01}).observe(h)}else if(bar)bar.classList.add('on');
 })();
