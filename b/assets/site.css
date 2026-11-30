@@ -760,3 +760,48 @@ section[id]{scroll-margin-top:0}
 .top .mnav .wrap{display:block;height:auto;padding-top:4px}
 .mnav a.mcall{display:flex}
 .mnav{max-height:calc(100vh - 200px);max-height:calc(100dvh - 190px - env(safe-area-inset-bottom));overscroll-behavior:contain}
+
+/* ===== round 5: page-by-page QA at 320-1920 ===== */
+/* header: phone link and menu button keep a 44px target */
+.top .tel{min-height:44px;align-items:center}
+@media(min-width:760px){.top .tel{display:inline-flex}}
+.menubtn{flex:none;min-width:46px}
+/* tablet: stacked form cards keep a readable measure */
+@media(max-width:899px){.phero .card,.contactsec .card,.close .card,.phero-grid>.card,.hero .console{max-width:580px}}
+/* call band: two columns only when the heading has room */
+.callband-in{grid-template-columns:1fr!important}
+@media(min-width:1200px){.callband-in{grid-template-columns:minmax(0,1fr) auto!important}}
+.callband .h2{max-width:22ch}
+/* bio "The team": two links, two columns */
+@media(min-width:800px){.linklist:has(> li:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}}
+/* about principles: three across from tablet up */
+@media(min-width:700px){.principles{grid-template-columns:repeat(3,1fr)}}
+/* attorneys grid on tablet: three across, not one giant column */
+@media(min-width:700px) and (max-width:899px){.att-grid{grid-template-columns:repeat(3,1fr)!important}.att.pcard{flex-direction:column!important}.att.pcard .ph{width:auto!important}}
+/* team photo is only 1024px wide: never show it larger than it can stay sharp */
+@media(max-width:1099px){.splithero .photo img,.stage img{max-width:560px;margin-left:auto;margin-right:auto}}
+@media(min-width:700px) and (max-width:899px){.att{flex-direction:column!important}.att img{width:100%!important;aspect-ratio:1/1!important;height:auto!important}}
+@media(min-width:700px) and (max-width:899px){.mcard{grid-template-columns:.8fr 1.2fr}.mcard img{aspect-ratio:auto;height:100%;object-position:50% 10%}.mc-body{padding:32px 28px}}
+/* homepage cards join the portrait system: square crop, grey ground, light-blue accent bar */
+.att:not(.pcard) img{aspect-ratio:1/1!important;height:auto!important;object-position:50% 10%;background:#E9EDF3;border-bottom:4px solid var(--blue)}
+@media(max-width:699px){.att:not(.pcard) img{width:118px!important;align-self:flex-start}}
+/* contact: office card beside the team photo on desktop */
+.officesec-grid{display:grid;gap:24px}
+.officesec .officecard .oc-grid{grid-template-columns:1fr}
+.officesec .stage.officephoto{margin:0;border-radius:6px;padding-top:84px;display:flex;align-items:flex-end}
+@media(min-width:600px){.officesec .officecard .oc-grid{grid-template-columns:1fr 1fr}.officesec .oc-grid>div:first-child{grid-column:1/-1}}
+@media(min-width:1000px){.officesec-grid{grid-template-columns:1fr 1.15fr;gap:32px;align-items:stretch}.officesec .stage.officephoto{padding-top:96px}}
+.officecard .tx,.officecard a[href^="tel"]{white-space:nowrap}
+@media(min-width:1000px){.officesec .officecard .oc-grid{grid-template-columns:1fr;gap:18px}}
+@media(min-width:700px) and (max-width:899px){.biohero-grid{grid-template-columns:240px 1fr;gap:36px}.biohero .pframe{max-width:none}.biohero .pframe img{aspect-ratio:4/5}}
+.lighthero .value{font-size:1.1875rem;line-height:1.5;max-width:34ch}
+/* practice "Your attorneys": heading left, portraits right (same rhythm as the FAQ) */
+@media(min-width:900px){#attorneys .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:96px;align-items:start}#attorneys .att-sm{margin-top:0;max-width:none}}
+/* about hero: side by side from tablet */
+@media(min-width:700px) and (max-width:899px){.abouthero .phero-grid{grid-template-columns:1fr 240px;gap:36px;align-items:center}.abouthero .pframe{max-width:none}}
+@media(max-width:599px){.subnav .wrap{flex-wrap:wrap;overflow:visible;gap:0 2px;padding-top:4px;padding-bottom:4px}.subnav a{padding:0 10px;min-height:44px}}
+@media(min-width:900px) and (max-width:1199px){#attorneys .wrap{display:block}#attorneys .att-sm{margin-top:28px;max-width:720px}}
+.addr{flex-wrap:wrap}.addr .tx{white-space:nowrap}
+@media(min-width:900px){.contactsec .split{align-items:center}}
+.top .callbtn{white-space:nowrap}
+@media(max-width:359px){.top .brand img{height:24px}.top .wrap{gap:8px}}

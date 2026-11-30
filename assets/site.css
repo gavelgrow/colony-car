@@ -324,9 +324,6 @@ section{padding:72px 0}
 .also-h{font:600 .9375rem/1 var(--f);color:var(--ink3);margin:0 0 8px}
 
 /* contact page: on phones the form follows the call link; office details come after */
-.c-grid{grid-template-areas:"intro" "form" "facts"}
-.c-intro{grid-area:intro}.c-form{grid-area:form}.c-facts{grid-area:facts}
-@media(min-width:900px){.c-grid{grid-template-areas:"intro form" "facts form";grid-template-rows:auto 1fr;align-items:start;row-gap:48px}.c-form{align-self:start}}
 .done b,.done [data-dp]{white-space:nowrap}
 .done:focus,.done:focus-visible{outline:2px solid var(--ink3);outline-offset:3px}
 
@@ -410,3 +407,66 @@ section{padding:72px 0}
 .bar.one{grid-template-columns:1fr}
 .person h2{margin:0;font-size:1.375rem;font-weight:800;letter-spacing:-.035em;line-height:1.2}
 .c-h1,.c-h1 a{hanging-punctuation:none}
+
+/* round 5 QA fixes */
+/* contact: lead left, Call/Email/Visit right on wide screens */
+.c-top{display:grid;gap:8px}
+.c-hero h1.c-h1{font-size:clamp(2.1rem,10.5vw,4.5rem);white-space:nowrap}
+.c-hero .fee{max-width:56ch}
+@media(min-width:1024px){.c-top{grid-template-columns:1.1fr .9fr;gap:88px;align-items:end}.c-top .ways{margin-top:0}}
+.w-form .row{max-width:560px}
+.w-form .fine{max-width:56ch}
+/* bio names: one line where it fits */
+.bio-hero h1{max-width:none;font-size:clamp(2.3rem,7.4vw,4rem)}
+.c-top>*{min-width:0}
+.c-hero h1.c-h1{font-size:clamp(1.9rem,9.4vw,4.5rem)}
+/* small-phone header rules, stronger than the LA car page's own inline header styles */
+@media(max-width:519px){header.top .tel{font-size:1rem}header.top .logo img{height:26px}}
+@media(max-width:379px){header.top .tel{font-size:.9375rem}header.top .logo img{height:22px}header.top>.wrap{gap:8px}}
+.ways dd{min-width:0;overflow-wrap:anywhere}
+@media(max-width:419px){.ways>div{grid-template-columns:80px 1fr;gap:12px}.ways dd{font-size:1rem}}
+@media(min-width:900px){.bio-hero .phero-grid{grid-template-columns:.78fr 1.22fr;gap:72px}}
+/* footer on phones: practice areas and contact rows get the full width, no cramped half columns */
+@media(max-width:599px){.ft-nav{grid-template-columns:1fr 1fr;gap:28px 20px}.ft-nav>div:first-child,.ft-nav>div:last-child{grid-column:1/-1}}
+/* phone number never wraps; smaller on the narrowest phones */
+main .call strong,main .say-call,main .ph{white-space:nowrap}
+@media(max-width:359px){main .call strong{font-size:1.6rem}main .call .ico{width:48px;height:48px}main .call{gap:12px}}
+/* people on phones: compact rows (thumbnail + name) instead of full-width portraits */
+@media(max-width:699px){
+ .people{gap:0;border-top:1px solid var(--line)}
+ .people .person{border-bottom:1px solid var(--line)}
+ .people .person>a:not(.pcall){display:grid;grid-template-columns:88px 1fr;grid-template-rows:auto auto;column-gap:18px;align-items:center;padding:16px 0}
+ .people .person .ph{grid-row:1/span 2;width:88px}
+ .people .person .role-cap{margin:0 0 4px;align-self:end}
+ .people .person h2,.people .person h3{align-self:start;font-size:1.25rem}
+ .people .mono{font-size:1.75rem}.people .mono small{display:none}
+ .people .pcall{margin:0 0 14px 106px}
+ .people.big .person .pcall{margin-top:-6px}
+}
+/* LA car page: note pins are a desktop review tool; tighter steps now that they are one line each */
+@media(max-width:767px){.mockbar #notesBtn{display:none}}
+@media(max-width:899px){main .steps3{gap:36px;margin-top:40px}main .st{padding-top:36px}main .st::before{height:24px;top:calc(100% + 6px)}main .st h3{margin-bottom:0}}
+/* index pages: heading flows straight into the list */
+.phero.tight{border-bottom:0;padding-bottom:0}
+section.after-head{padding-top:40px}
+@media(min-width:900px){section.after-head{padding-top:64px}}
+.pcall{width:fit-content}
+/* portraits on a grey band need a ground that reads */
+.surface .person .ph{background:#E4E7EA}
+@media(prefers-color-scheme:dark){.surface .person .ph{background:#1E2329}}
+/* two people: two columns, not two of three */
+@media(min-width:700px){.people.two{grid-template-columns:repeat(2,1fr);max-width:760px}}
+/* page heads: give the headline the room, the one sentence sits beside it */
+@media(min-width:900px){.a-head{grid-template-columns:1.5fr 1fr;gap:64px}.a-head h1{max-width:18ch}}
+/* one rhythm: two plain sections in a row share one gap instead of two */
+main>section:not(.surface):not(.ins):not(.close):not(.phero)+section:not(.surface):not(.ins):not(.close):not(.phero):not(.strip){padding-top:0}
+.pcall{min-width:64px;padding-right:8px}
+.bio-hero h1{font-size:clamp(1.9rem,7.4vw,4rem)}
+@media(min-width:900px) and (max-width:1199px){.split .h2,main .faq .h2{font-size:2.25rem}}
+.pcall{background:none;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:6px}
+@media(min-width:900px){.a-head h1{font-size:clamp(2.6rem,5.2vw,4.2rem);max-width:22ch}}
+.pcall{justify-content:flex-start;min-width:0;padding:0 12px 0 0}.pcall{min-width:64px}
+.person>a.pcall{display:inline-flex;align-items:center;gap:8px;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:6px}
+/* hidden bar must not show through Safari's translucent toolbar */
+.bar{visibility:hidden;transition:transform .3s var(--ease),visibility 0s linear .3s}
+.bar.on{visibility:visible;transition:transform .3s var(--ease),visibility 0s}
