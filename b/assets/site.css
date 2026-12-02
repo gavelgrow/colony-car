@@ -816,7 +816,10 @@ html.consent-pending .consent-banner{display:block}
 .linkbtn{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 4px}
 .linkbtn:hover{color:#fff}
 .linkbtn:focus-visible{outline:3px solid #9ED8F2;outline-offset:2px}
-.priv.todo{color:#FFD28A}
+a.priv{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+a.priv:hover{color:#fff}
+a.priv:focus-visible,.plink:focus-visible{outline:3px solid #9ED8F2;outline-offset:2px}
+.consent-text .plink{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
 /* ===== round 8: GavelGrow intake embed (production) ===== */
 .gg-embed{margin-top:14px}

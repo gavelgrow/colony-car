@@ -67,12 +67,12 @@
     if (el) return;
     el = d.createElement('section');
     el.className = 'cc'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Privacy choices');
-    var inner;
+    var inner, PL = '<a href="' + (C.privacyUrl || 'https://colonylaw.com/privacy-policy/') + '" rel="noopener">Privacy policy</a>';
     if (sig) {
-      inner = '<p class="cc-t">Your browser sent a privacy signal (' + sig + '), so analytics and ad tools stay off on this site.</p>' +
+      inner = '<p class="cc-t">Your browser sent a privacy signal (' + sig + '), so analytics and ad tools stay off on this site. ' + PL + '</p>' +
               '<div class="cc-b one"><button type="button" class="cc-btn" data-cc="close">OK</button></div>';
     } else {
-      inner = '<p class="cc-t"><b>Your privacy choice.</b> We use analytics and ad tools only if you allow them. Nothing loads until you choose.' +
+      inner = '<p class="cc-t"><b>Your privacy choice.</b> We use analytics and ad tools only if you allow them. Nothing loads until you choose. ' + PL +
               (reopen ? ' <span class="cc-s">Current choice: ' + (cur === 'granted' ? 'Accepted' : cur === 'denied' ? 'Declined' : 'none') + '.</span>' : '') + '</p>' +
               '<div class="cc-b"><button type="button" class="cc-btn" data-cc="granted">Accept</button><button type="button" class="cc-btn" data-cc="denied">Decline</button></div>';
     }

@@ -11,6 +11,7 @@ window.COLONY_CONFIG = {
   /* NOT loaded here on purpose: GTM-N2B8TXFQ waits on Complianz and would never fire on this host. */
 
   consentStorageKey: 'colony_consent_v1',
+  privacyUrl: 'https://colonylaw.com/privacy-policy/',
   consentVersion: 'v1',                /* bump when the banner wording changes; sent as consent_version with accepted leads */
   /* Google Ads secondary conversion (observation only): fired with the hashed phone after Accept on a successful, non-test submit. */
   adsConversionLabel: 'URXjCOCggN4cEPK_o7JE',
@@ -26,7 +27,7 @@ window.COLONY_CONFIG = {
   callNumbers: {
     display: '(866) 265-6699',      /* visible default: ordinary spaces, so CallRail swap.js can match and swap it */
     tel: '+18662656699',            /* tel: links stay on the main line; swap.js rewrites them after consent */
-    /* TODO (later): per-version tracked numbers. Leave null until Abram/CallRail provide them. */
+    /* Later: per-version tracked numbers. Leave null until Abram/CallRail provide them. */
     perVersion: { a: null, b: null }
   },
 

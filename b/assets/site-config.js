@@ -31,5 +31,5 @@ window.COLONY_CONFIG = {
     versionA: '__SET_CALL_NUMBER_A__',               // PLACEHOLDER: per-version CallRail tracked numbers (not decided; none created)
     versionB: '__SET_CALL_NUMBER_B__'
   },
-  privacyPolicyUrl: ''         // PLACEHOLDER: footer shows a visible TODO until this is set
+  privacyPolicyUrl: 'https://colonylaw.com/privacy-policy/'         // set by the build (PRIVACY_URL in _build/build.py)
 };

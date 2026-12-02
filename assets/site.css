@@ -507,7 +507,6 @@ a[href^="tel:"]{white-space:nowrap}
 @media(min-width:700px){.cc-in{grid-template-columns:1fr auto;gap:32px;padding-top:12px;padding-bottom:12px}.cc-b{grid-template-columns:repeat(2,132px)}}
 .lnk{background:none;border:0;padding:0 12px 0 0;min-height:44px;font:inherit;color:#E3E7EA;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .ft-links{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 16px}
-.todo{color:#E3C77A;font-weight:600}
 .ferr{margin:12px 0 0;padding:12px 14px;border:1px solid #C2392B;border-radius:4px;color:#C2392B;font-size:.9375rem}
 @media(prefers-color-scheme:dark){.ferr{color:#FF8D80;border-color:#FF8D80}}
 /* production: attorneys with no photo yet are text-only, not placeholders */
@@ -549,3 +548,5 @@ html[data-form-mode=native] .fe-i{display:none}
 .close .fine{color:#9AA3AD;max-width:none}
 .done .dh{color:var(--ink);line-height:1.6}
 .ts-box:empty{display:none}
+.ft-links a{display:inline-flex;align-items:center;min-height:44px;color:#E3E7EA;text-decoration:underline;text-underline-offset:4px}
+.cc-t a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
