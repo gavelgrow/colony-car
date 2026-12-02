@@ -11,6 +11,15 @@ window.COLONY_CONFIG = {
   },
   site: { host: 'losangeles.colonylaw.com', basePath: '/b/' },   // production home of version B (A is at the root). No CNAME file yet.
   embed: { slug: 'colony-law-b16dbd', src: 'https://app.gavelgrow.com/embed.js', origin: 'https://app.gavelgrow.com' },  // GavelGrow intake iframe; same slug on every page, version = landing path
+  form: {
+    mode: 'native',            // 'mock' (preview) | 'embed' (production default: GavelGrow iframe) | 'native' (our own forms POST to the lead API)
+    // 'native' needs: (1) losangeles.colonylaw.com on the Turnstile widget hostname list, (2) one real submit proven. Do not switch before both.
+    apiBase: 'https://app.gavelgrow.com',
+    slug: 'colony-law-b16dbd',
+    turnstileSiteKey: '0x4AAAAAAC_lB9JrSsnZ25yI',     // from GET /api/public/forms/colony-law-b16dbd
+    turnstileSrc: 'https://challenges.cloudflare.com/turnstile/v0/api.js',   // loaded on the first form interaction only
+    noteIncludesPage: true   // adds "Page: /b/..." to the lead notes so the A/B version can be read even when the visitor declined tracking
+  },
   consent: { storageKey: 'colony_consent_v1', months: 12, honorGPC: true, honorDNT: true },
   versionTag: '__SET_VERSION_TAG__',                 // PLACEHOLDER: 'a' or 'b'; sent as site_version when set
   callNumbers: {
@@ -20,6 +29,5 @@ window.COLONY_CONFIG = {
     versionA: '__SET_CALL_NUMBER_A__',               // PLACEHOLDER: per-version CallRail tracked numbers (not decided; none created)
     versionB: '__SET_CALL_NUMBER_B__'
   },
-  formMode: 'embed',            // 'mock' (preview: stepper + fake success) | 'embed' (production: GavelGrow iframe)
   privacyPolicyUrl: ''         // PLACEHOLDER: footer shows a visible TODO until this is set
 };

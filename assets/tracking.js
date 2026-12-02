@@ -39,6 +39,10 @@
     ev('generate_lead', { form_id: 'gavelgrow-intake' });
   });
 
+  /* Native forms (form.js) announce a saved lead, and the first focus in a form, on document. Both still wait for consent via ev(). */
+  d.addEventListener('colony:lead', function (e) { ev('generate_lead', { form_id: (e.detail && e.detail.formId) || 'native' }); });
+  d.addEventListener('colony:form-start', function (e) { ev('form_start', { form_id: (e.detail && e.detail.formId) || 'native' }); });
+
   window.ColonyTrack = { event: ev, loaded: function () { return loaded; } };
   if (window.ColonyConsent) window.ColonyConsent.onGrant(load);
 })();

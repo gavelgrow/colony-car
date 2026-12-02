@@ -32,11 +32,28 @@
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="tel:"]');
-    if (a) { track('phone_call', { link_location: where(a), phone_number: (a.getAttribute('href') || '').replace('tel:', '') }); return; }
-    if (e.target.closest && e.target.closest('.chip')) startForm('intake');
+    if (a) track('phone_call', { link_location: where(a), phone_number: (a.getAttribute('href') || '').replace('tel:', '') });
   });
-  document.addEventListener('focusin', function (e) { var f = e.target.closest && e.target.closest('form'); if (f) startForm(f.id || 'lead_form'); });
   function startForm(name) { if (formStarted) return; formStarted = true; track('form_start', { form_name: name }); }
+
+  /* Attribution (first and last touch). Read from the URL only AFTER consent; stored under one key, cleared on Decline. */
+  var AKEY = 'colony_attr_v1', AMAX = 90 * 864e5;
+  var APARAMS = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  function granted() { return !!(C.trackingEnabled && window.ColonyConsent && window.ColonyConsent.state() === 'granted'); }
+  function readAttr() { try { var o = JSON.parse(localStorage.getItem(AKEY) || 'null'); if (!o || Date.now() - o.t > AMAX) return null; return o; } catch (e) { return null; } }
+  function captureAttr() {
+    if (!granted()) return;
+    var qs = new URLSearchParams(location.search), cur = {}, sig = false;
+    APARAMS.forEach(function (k) { var v = qs.get(k); if (v) { cur[k] = v.slice(0, 512); sig = true; } });
+    var st = readAttr() || {}, now = new Date().toISOString();
+    var base = { landing_page: location.origin + location.pathname, referrer: (document.referrer || '').split('?')[0].slice(0, 512) };
+    if (!st.first) st.first = Object.assign({}, cur, base, { first_touch_at: now });
+    if (sig || !st.last) st.last = Object.assign({}, cur, base, { last_touch_at: now });
+    st.t = Date.now();
+    try { localStorage.setItem(AKEY, JSON.stringify(st)); } catch (e) {}
+  }
+  window.ColonyAttr = { get: function () { if (!granted()) return null; captureAttr(); return readAttr(); } };
+  document.addEventListener('colony:consent', function () { if (granted()) captureAttr(); else { try { localStorage.removeItem(AKEY); } catch (e) {} } });
 
   /* GavelGrow intake embed re-dispatches gg:submitted on document. Partial saves are skipped. Only fires after consent (track() is a no-op otherwise). */
   document.addEventListener('gg:submitted', function (e) {
@@ -49,7 +66,8 @@
     event: track,
     isLoaded: function () { return loaded; },
     /* called by ColonyForms on a successful submit; wired for when the real form lands */
-    leadSuccess: function (info) { track('generate_lead', { form_name: (info && info.form) || 'lead_form', value: 1, currency: 'USD' }); }
+    formStart: startForm,
+    leadSuccess: function (info) { track('generate_lead', { form_name: (info && info.form) || 'lead_form', lead_id: (info && info.leadId) || '', value: 1, currency: 'USD' }); }
   };
   document.addEventListener('colony:consent', load);
   if (document.readyState !== 'loading') load(); else document.addEventListener('DOMContentLoaded', load);

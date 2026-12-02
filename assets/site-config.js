@@ -28,6 +28,20 @@ window.COLONY_CONFIG = {
   /* Where the production site lives. A is the root, B is under /b/. No CNAME file yet (the parent session handles hosting). */
   site: { host: 'losangeles.colonylaw.com', aPath: '/', bPath: '/b/' },
 
-  /* Lead form: the existing GavelGrow intake embed. Same slug on every page; the version is identified by landing page path. */
-  intake: { slug: 'colony-law-b16dbd', embedSrc: 'https://app.gavelgrow.com/embed.js' }
+  /* Lead form. Two modes, one flag:
+       'embed'  = the GavelGrow intake iframe (embed.js). DEFAULT until Abram confirms the two items below.
+       'native' = the custom 2-field forms on the page, POSTing JSON to the GavelGrow public leads API.
+     Do NOT switch the default to 'native' until BOTH are true:
+       1) losangeles.colonylaw.com is on the Cloudflare Turnstile widget's hostname list (GavelGrow's Cloudflare account), and
+       2) one real submit from the live host has been proven end to end (lead row, alerts, nothing uploaded to Ads).
+     To switch: change mode below (or rebuild with --form-mode native). Same slug on every page; the version is read from the landing page path. */
+  form: {
+    mode: 'native',
+    slug: 'colony-law-b16dbd',
+    embedSrc: 'https://app.gavelgrow.com/embed.js',
+    apiBase: 'https://app.gavelgrow.com',          /* native mode POSTs to apiBase + /api/public/leads */
+    turnstileSiteKey: '0x4AAAAAAC_lB9JrSsnZ25yI',  /* public key; matches GET /api/public/forms/colony-law-b16dbd -> turnstileSiteKey */
+    turnstileSrc: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'   /* loaded on the first form interaction, never on page load */
+  }
 };
+

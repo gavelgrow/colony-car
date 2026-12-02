@@ -827,3 +827,14 @@ html.consent-pending .consent-banner{display:block}
 .gg-ph a{color:var(--navy);font-weight:800;text-underline-offset:3px}
 .card .gg-embed,.console .gg-embed{margin-bottom:6px}
 @media(max-width:599px){.card:has(.gg-embed),.console:has(.gg-embed){padding-left:12px;padding-right:12px}.card:has(.gg-embed) .callnow,.console:has(.gg-embed) .callnow{padding:0 14px}.card:has(.gg-embed) .orline,.console:has(.gg-embed) .orline,.card:has(.gg-embed) .ct,.card:has(.gg-embed) .fee,.card:has(.gg-embed) .consent,.console:has(.gg-embed) .fee{padding-left:6px;padding-right:6px}}
+
+/* ===== round 9: native forms (same look as the mockup; only status states are new) ===== */
+.hp{position:absolute!important;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.ts{margin:0}
+.form-err{margin:0 0 12px;padding:12px 14px;border-radius:4px;border:1.5px solid #B3261E;background:#FDECEA;color:#7A1710;font-size:.9375rem;line-height:1.45}
+.form-err[hidden]{display:none}
+.form-err:focus{outline:3px solid var(--focus);outline-offset:2px}
+.btn[disabled]{opacity:.75;cursor:progress}
+.btn[aria-busy=true]::after{content:"";width:14px;height:14px;margin-left:10px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.btn[aria-busy=true]::after{animation:none}}

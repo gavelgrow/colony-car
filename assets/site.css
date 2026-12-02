@@ -324,7 +324,7 @@ section{padding:72px 0}
 
 /* contact page: on phones the form follows the call link; office details come after */
 .done b,.done [data-dp]{white-space:nowrap}
-.done:focus,.done:focus-visible{outline:2px solid var(--ink3);outline-offset:3px}
+.done:focus{outline:none}.done:focus-visible{outline:2px solid var(--ink3);outline-offset:3px}
 
 /* bio hero: on phones the name and call come first, the portrait follows */
 .bio-ph{width:100%;max-width:440px}
@@ -529,3 +529,23 @@ a[href^="tel:"]{white-space:nowrap}
 .w-form .embed-wrap{max-width:640px}
 /* LA car page hero: same frame */
 .hero-top .embed-wrap{max-width:none}
+
+/* ---------- round 9: native lead form vs embed. html[data-form-mode] is set by a tiny script right after site-config.js ---------- */
+.f-native{display:none}
+html[data-form-mode=native] .f-native{display:block}
+html[data-form-mode=native] .f-embed{display:none}
+.fn-i{display:none}
+html[data-form-mode=native] .fn-i{display:inline}
+html[data-form-mode=native] .fe-i{display:none}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ts-box{min-height:0}
+.btn[aria-busy=true]{opacity:.72;cursor:progress}
+.ferr a{color:inherit;font-weight:600;white-space:nowrap}
+.done a{color:inherit;font-weight:600;white-space:nowrap}
+.ferr:focus,.ferr:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.close .ferr{background:rgba(255,141,128,.08)}
+[hidden]{display:none!important}
+.close .fine{color:#9AA3AD;max-width:none}
+.done .dh{color:var(--ink);line-height:1.6}
+.ts-box:empty{display:none}

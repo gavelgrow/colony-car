@@ -32,6 +32,7 @@
   function state() { return signal() ? 'denied' : read(); }     /* 'granted' | 'denied' | null */
 
   function clearCookies() {
+    try { localStorage.removeItem('colony_ft'); localStorage.removeItem('colony_lt'); } catch (e) {}
     var names = d.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); });
     var host = location.hostname.split('.'), doms = [location.hostname];
     for (var i = 1; i < host.length - 1; i++) doms.push('.' + host.slice(i).join('.'));
