@@ -1,0 +1,33 @@
+/* Colony Law PC landing site: every ID, flag and placeholder in one place.
+   build-site.py replaces the two __TOKENS__ below per build. Edit the rest by hand. */
+window.COLONY_CONFIG = {
+  build: 'prod',                 /* 'preview' or 'prod' */
+
+  /* Tracking. Loaded ONLY after the visitor clicks Accept (see consent.js, tracking.js). */
+  ga4: 'G-PE176XX9Q9',
+  googleAds: 'AW-18359050226',
+  clarity: 'xyyikhrepy',
+  callrailSwap: 'https://cdn.callrail.com/companies/766607142/8c68cad5240259b20bed/12/swap.js',
+  /* NOT loaded here on purpose: GTM-N2B8TXFQ waits on Complianz and would never fire on this host. */
+
+  consentStorageKey: 'colony_consent_v1',
+  consentMonths: 12,
+
+  /* TODO: set per version before launch, e.g. 'a' or 'b'. Sent as version_tag on every event when set. */
+  versionTag: 'TODO_VERSION_TAG',
+
+  /* Call numbers: CallRail's tracked pool. The pages show the main line; swap.js (loaded only after Accept)
+     swaps it for a pool number because 866-265-6699 is a swap target. */
+  callNumbers: {
+    display: '(866) 265-6699',      /* visible default: ordinary spaces, so CallRail swap.js can match and swap it */
+    tel: '+18662656699',            /* tel: links stay on the main line; swap.js rewrites them after consent */
+    /* TODO (later): per-version tracked numbers. Leave null until Abram/CallRail provide them. */
+    perVersion: { a: null, b: null }
+  },
+
+  /* Where the production site lives. A is the root, B is under /b/. No CNAME file yet (the parent session handles hosting). */
+  site: { host: 'losangeles.colonylaw.com', aPath: '/', bPath: '/b/' },
+
+  /* Lead form: the existing GavelGrow intake embed. Same slug on every page; the version is identified by landing page path. */
+  intake: { slug: 'colony-law-b16dbd', embedSrc: 'https://app.gavelgrow.com/embed.js' }
+};

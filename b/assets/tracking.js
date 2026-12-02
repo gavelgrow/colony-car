@@ -1,0 +1,56 @@
+/* Colony Law tracking loader. Does nothing until ColonyConsent says "granted" (and only in the production build). */
+(function () {
+  var C = window.COLONY_CONFIG || {}, ids = C.ids || {}, loaded = false, formStarted = false;
+  function addScript(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
+  function params(extra) {
+    var p = { page: location.pathname };
+    if (C.versionTag && C.versionTag.indexOf('__') !== 0) p.site_version = C.versionTag;
+    for (var k in extra) p[k] = extra[k];
+    return p;
+  }
+  function track(name, extra) {
+    if (!loaded || typeof window.gtag !== 'function') return;
+    var p = params(extra || {}); p.transport_type = 'beacon';
+    window.gtag('event', name, p);
+  }
+  function load() {
+    if (loaded || !C.trackingEnabled) return;
+    if (!window.ColonyConsent || window.ColonyConsent.state() !== 'granted') return;
+    loaded = true; window.ColonyConsent.markLoaded();
+    window.gtag('js', new Date());
+    window.gtag('config', ids.ga4);
+    window.gtag('config', ids.ads);
+    addScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ids.ga4));
+    (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', ids.clarity);
+    window.clarity('consentv2', { ad_Storage: 'granted', analytics_Storage: 'granted' });
+    addScript(ids.callrailSwap);
+  }
+  function where(a) {
+    if (a.closest('.bar')) return 'sticky_bar'; if (a.closest('.mnav')) return 'menu'; if (a.closest('header')) return 'header';
+    if (a.closest('footer')) return 'footer'; return 'body';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a) { track('phone_call', { link_location: where(a), phone_number: (a.getAttribute('href') || '').replace('tel:', '') }); return; }
+    if (e.target.closest && e.target.closest('.chip')) startForm('intake');
+  });
+  document.addEventListener('focusin', function (e) { var f = e.target.closest && e.target.closest('form'); if (f) startForm(f.id || 'lead_form'); });
+  function startForm(name) { if (formStarted) return; formStarted = true; track('form_start', { form_name: name }); }
+
+  /* GavelGrow intake embed re-dispatches gg:submitted on document. Partial saves are skipped. Only fires after consent (track() is a no-op otherwise). */
+  document.addEventListener('gg:submitted', function (e) {
+    var d = (e && e.detail) || {};
+    if (d.isPartial) return;
+    track('generate_lead', { form_name: 'gavelgrow_intake', lead_id: d.leadId || '', value: 1, currency: 'USD' });
+  });
+
+  window.ColonyTrack = {
+    event: track,
+    isLoaded: function () { return loaded; },
+    /* called by ColonyForms on a successful submit; wired for when the real form lands */
+    leadSuccess: function (info) { track('generate_lead', { form_name: (info && info.form) || 'lead_form', value: 1, currency: 'USD' }); }
+  };
+  document.addEventListener('colony:consent', load);
+  if (document.readyState !== 'loading') load(); else document.addEventListener('DOMContentLoaded', load);
+})();
