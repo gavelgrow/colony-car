@@ -40,7 +40,7 @@
   if (state === null) html.classList.add('consent-pending');   // banner is in the document flow; no layout shift
 
   function clearCookies() {
-    try { localStorage.removeItem('colony_attr_v1'); } catch (e) {}
+    try { localStorage.removeItem('colony_attr_v1'); sessionStorage.removeItem('colony_sid'); } catch (e) {}
     var re = /^(_ga|_gid|_gat|_gcl|_gac|_gb|_clck|_clsk|CLID|SM|MR|MUID|ANONCHK|calltrk|_ce\.|__utm)/;
     var host = location.hostname, parts = host.split('.'), doms = [host, '.' + host];
     for (var i = 1; i < parts.length - 1; i++) doms.push('.' + parts.slice(i).join('.'));
@@ -57,6 +57,7 @@
   var API = window.ColonyConsent = {
     state: function () { return state; },
     markLoaded: function () { loadedThisPage = true; },
+    info: function () { try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); return { ts: o && o.t ? new Date(o.t).toISOString() : '', version: 'v1' }; } catch (e) { return { ts: '', version: 'v1' }; } },
     set: function (v) {
       var was = state; state = v; store(v); updateGoogle(v);
       html.classList.remove('consent-pending');

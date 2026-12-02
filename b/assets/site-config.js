@@ -5,6 +5,7 @@ window.COLONY_CONFIG = {
   ids: {
     ga4: 'G-PE176XX9Q9',
     ads: 'AW-18359050226',
+    adsLabel: 'URXjCOCggN4cEPK_o7JE',   // existing secondary conversion (generate_lead). Fired directly after consent + successful submit; skipped for ?gg_test=1
     clarity: 'xyyikhrepy',
     callrailSwap: 'https://cdn.callrail.com/companies/766607142/8c68cad5240259b20bed/12/swap.js'
     // GTM-N2B8TXFQ is deliberately NOT loaded here: its triggers wait on Complianz, which does not exist on this host.
@@ -18,10 +19,11 @@ window.COLONY_CONFIG = {
     slug: 'colony-law-b16dbd',
     turnstileSiteKey: '0x4AAAAAAC_lB9JrSsnZ25yI',     // from GET /api/public/forms/colony-law-b16dbd
     turnstileSrc: 'https://challenges.cloudflare.com/turnstile/v0/api.js',   // loaded on the first form interaction only
+    tier1LandingPage: true,  // decliners: send attribution.first.landing_page = origin+path (no query, no ids) so the platform's landing_page column shows /b/
     noteIncludesPage: true   // adds "Page: /b/..." to the lead notes so the A/B version can be read even when the visitor declined tracking
   },
   consent: { storageKey: 'colony_consent_v1', months: 12, honorGPC: true, honorDNT: true },
-  versionTag: '__SET_VERSION_TAG__',                 // PLACEHOLDER: 'a' or 'b'; sent as site_version when set
+  versionTag: 'b',                                   // site_version on every event and lead (A = 'a', B = 'b')
   callNumbers: {
     display: '(866) 265-6699', tel: '+18662656699',  // exact visible text + tel: href used on every page
     // Visible default stays the main number so CallRail swap.js (after consent) can replace it. swap.js matches

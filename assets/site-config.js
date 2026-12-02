@@ -11,10 +11,15 @@ window.COLONY_CONFIG = {
   /* NOT loaded here on purpose: GTM-N2B8TXFQ waits on Complianz and would never fire on this host. */
 
   consentStorageKey: 'colony_consent_v1',
+  consentVersion: 'v1',                /* bump when the banner wording changes; sent as consent_version with accepted leads */
+  /* Google Ads secondary conversion (observation only): fired with the hashed phone after Accept on a successful, non-test submit. */
+  adsConversionLabel: 'URXjCOCggN4cEPK_o7JE',
   consentMonths: 12,
 
-  /* TODO: set per version before launch, e.g. 'a' or 'b'. Sent as version_tag on every event when set. */
-  versionTag: 'TODO_VERSION_TAG',
+  /* Which arm this build is. Sent as site_version on every event and in every lead. A at /, B at /b/. */
+  siteVersion: 'a',
+  pageVariant: 'default',
+  versionTag: 'a',
 
   /* Call numbers: CallRail's tracked pool. The pages show the main line; swap.js (loaded only after Accept)
      swaps it for a pool number because 866-265-6699 is a swap target. */

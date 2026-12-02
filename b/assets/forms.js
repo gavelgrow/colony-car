@@ -66,26 +66,44 @@
   };
   function callMsg(lead) { return lead + ' Please call ' + TELD + '.'; }
 
+  function X() { return window.ColonyCtx || {}; }
   function attributionFor() {
     var a = window.ColonyAttr && window.ColonyAttr.get(); return a || null;   // null until the visitor has accepted
   }
+  /* The notes block. TIER 1 (always): page, version, form, answers, timing, device: operational context, no IDs.
+     TIER 2 (only after Accept): session and analytics ids the platform has no column for. */
   function notesFor(d) {
-    var lines = [];
-    if (d.caseType) lines.push('What happened: ' + d.caseType);
-    if (d.hurt) lines.push('Were you hurt: ' + d.hurt);
-    if (F.noteIncludesPage !== false) lines.push('Page: ' + pagePath());
-    return lines.join('\n');
+    var x = X(), L = [], secs = d.started ? Math.round((Date.now() - d.started) / 1000) : 0;
+    if (x.isTest && x.isTest()) L.push('TEST LEAD (do not call)');
+    L.push('Page: ' + pagePath());
+    if (x.siteVersion) { L.push('Site version: ' + (x.siteVersion() || 'unknown')); L.push('Page type: ' + x.pageType()); }
+    L.push('Form: ' + d.form + (d.position ? ' (position: ' + d.position + ')' : ''));
+    if (d.caseType) L.push('What happened: ' + d.caseType);
+    if (d.hurt) L.push('Were you hurt: ' + d.hurt);
+    L.push('Steps completed: ' + (d.stepsDone || 1) + ' of ' + (d.stepsTotal || 1));
+    L.push('Time to submit: ' + secs + 's');
+    if (x.device) L.push('Device: ' + x.device() + ' (' + x.viewportW() + 'px wide)');
+    var e = window.ColonyAttr && window.ColonyAttr.extra && window.ColonyAttr.extra();
+    if (e) {
+      L.push('Analytics (visitor accepted tracking):');
+      [['Session', e.session_id], ['GA client id', e.ga_client_id], ['GA session id', e.ga_session_id], ['Clarity session', e.clarity_session], ['CallRail session', e.callrail_session],
+        ['Language', e.language], ['Timezone', e.timezone], ['Consent', e.consent_ts ? e.consent_ts + ' (' + e.consent_version + ')' : '']].forEach(function (kv) { if (kv[1]) L.push(kv[0] + ': ' + kv[1]); });
+    }
+    return L.join('\n');
   }
   function buildPayload(d, token) {
     var p = { orgSlug: F.slug, firstName: d.name, phone: d.phone, pageUrl: pageUrl(), formUrl: pageUrl(),
       turnstileToken: token || undefined, hp: d.hp || '', elapsedMs: Math.max(0, Date.now() - (d.started || Date.now())) };
     if (d.caseType) p.caseType = d.caseType;
-    var n = notesFor(d); if (n) p.message = n;
+    p.message = notesFor(d);
     var a = attributionFor();
     if (a) {
-      p.attribution = { first: a.first || {}, last: a.last || {} };
+      var strip = function (t) { var o = {}; for (var k in (t || {})) { if (k !== 'last_touch_at') o[k] = t[k]; } return o; };
+      p.attribution = { first: strip(a.first), last: strip(a.last) };
       var u = (a.last && a.last.utm_source) ? a.last : (a.first || {});
       ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (u[k]) p[k] = u[k]; });
+    } else if (F.tier1LandingPage !== false) {
+      p.attribution = { first: { landing_page: pageUrl() } };   // Tier 1: path only, no query, no ids, no referrer. Lets the platform's landing_page column show /b/ for decliners
     }
     return p;
   }
@@ -101,7 +119,7 @@
         return r.text().then(function (t) { var j = null; try { j = JSON.parse(t); } catch (e) {} return { s: r.status, j: j || {} }; });
       }).then(function (r) {
         if (r.s >= 200 && r.s < 300 && r.j.success) return ok({ leadId: r.j.leadId, deduplicated: !!r.j.deduplicated });
-        resetToken(form);
+        resetToken(form); if (window.ColonyTrack) window.ColonyTrack.apiError(d.form, r.s);
         if (r.s === 400) {
           var e = String(r.j.error || ''), fields = {};
           if (/firstName/i.test(e)) fields.name = 'Please enter your first name.';
@@ -111,7 +129,7 @@
         if (r.s === 403) return fail({ kind: 'turnstile', message: callMsg('We could not verify this request.') });
         if (r.s === 429) return fail({ kind: 'rate', message: 'There have been too many requests just now. Please wait a minute and try again, or call ' + TELD + '.' });
         return fail({ kind: 'server', message: callMsg('We could not send your request.') });
-      }).catch(function () { clearTimeout(timer); resetToken(form); fail({ kind: 'network', message: callMsg('We could not send your request.') }); });
+      }).catch(function () { clearTimeout(timer); resetToken(form); if (window.ColonyTrack) window.ColonyTrack.apiError(d.form, 0); fail({ kind: 'network', message: callMsg('We could not send your request.') }); });
     });
   }
   function resetToken(form) { form._tsToken = null; try { if (window.turnstile && form._tsId != null) window.turnstile.reset(form._tsId); } catch (e) {} }
@@ -119,20 +137,21 @@
   /* ---------- wiring one lead form (cards, contact page, intake step 3) ---------- */
   function wireForm(f, opts) {
     opts = opts || {};
-    var box = f.parentNode, done = q('.done', box), n = q('[data-name]', f), p = q('[data-phone]', f), btn = q('button[type=submit]', f), err = q('.form-err', f), hp = q('[name=hp]', f);
+    var fname = opts.name || X().formName(f, false), pos = X().region ? X().region(f) : '', box = f.parentNode, done = q('.done', box), n = q('[data-name]', f), p = q('[data-phone]', f), btn = q('button[type=submit]', f), err = q('.form-err', f), hp = q('[name=hp]', f);
     var sel = q('select', f);
     if (p) p.addEventListener('input', function () { var e = p.selectionStart === p.value.length; p.value = fmt(p.value); if (e) p.setSelectionRange(p.value.length, p.value.length); });
-    ['focusin', 'input', 'click'].forEach(function (ev) { f.addEventListener(ev, function () { firstTouch(f); if (window.ColonyTrack && ev === 'focusin') window.ColonyTrack.formStart(f.id || opts.name || 'lead_form'); }); });
+    ['focusin', 'input', 'click'].forEach(function (ev) { f.addEventListener(ev, function () { firstTouch(f); if (window.ColonyTrack && ev === 'focusin') window.ColonyTrack.formStart(fname, pos); }); });
     function setBad(el, on, msg) { var fld = el.closest('.field'); fld.classList.toggle('bad', on); el.setAttribute('aria-invalid', on ? 'true' : 'false'); var e = q('.err', fld); if (e && msg) e.textContent = msg; }
     function busy(on) { if (!btn) return; btn.disabled = on; btn.setAttribute('aria-busy', on ? 'true' : 'false'); if (on) { btn._t = btn.textContent; btn.textContent = 'Sending'; } else if (btn._t) btn.textContent = btn._t; }
     [n, p].forEach(function (el) { if (el) el.addEventListener('input', function () { if (el.closest('.field').classList.contains('bad')) { el.closest('.field').classList.remove('bad'); el.setAttribute('aria-invalid', 'false'); } showErr(''); }); });
     function showErr(m) { if (!err) return; err.textContent = m; err.hidden = !m; }
     f.addEventListener('submit', function (e) {
       e.preventDefault(); if (btn && btn.disabled) return; showErr('');
-      var okN = !!n.value.trim(), okP = p.value.replace(/\D/g, '').length === 10;
+      var okN = !!n.value.trim(), okP = p.value.replace(/\D/g, '').length === 10, T = window.ColonyTrack;
+      if (T) { T.formAttempt(fname, okN && okP); if (!okN) T.formError(fname, 'name', 'empty'); if (!okP) T.formError(fname, 'phone', p.value.replace(/\D/g, '').length ? 'invalid' : 'empty'); }
       setBad(n, !okN); setBad(p, !okP);
       if (!okN) { n.focus(); return; } if (!okP) { p.focus(); return; }
-      var data = { form: opts.name || f.id || 'lead_form', name: n.value.trim(), phone: p.value, caseType: sel ? sel.value : (opts.caseType ? opts.caseType() : ''), hurt: opts.hurt ? opts.hurt() : '',
+      var data = { form: fname, position: pos, stepsDone: opts.stepsDone ? opts.stepsDone() : 1, stepsTotal: opts.stepsTotal || 1, name: n.value.trim(), phone: p.value, caseType: sel ? sel.value : (opts.caseType ? opts.caseType() : ''), hurt: opts.hurt ? opts.hurt() : '',
         started: f._started, hp: hp ? hp.value : '', formEl: f, source: pagePath() };
       busy(true);
       ColonyForms.submit(data, function (res) {
@@ -140,8 +159,8 @@
         q('.dn', done).textContent = data.name;
         f.hidden = true; if (opts.onDone) opts.onDone();
         done.classList.add('show'); done.focus();
-        if (MODE === 'mock') { if (window.ColonyTrack) window.ColonyTrack.leadSuccess(data); }
-        else if (!res.deduplicated && window.ColonyTrack) window.ColonyTrack.leadSuccess({ form: data.form, leadId: res.leadId });
+        if (MODE === 'mock') { if (window.ColonyTrack) window.ColonyTrack.leadSuccess({ form: data.form, position: pos, phone: data.phone }); }
+        else if (!res.deduplicated && window.ColonyTrack) window.ColonyTrack.leadSuccess({ form: data.form, position: pos, leadId: res.leadId, phone: data.phone });
       }, function (info) {
         busy(false);
         if (info.kind === 'field' && info.fields) {
@@ -172,7 +191,7 @@
         STEPS[step].opts.forEach(function (t) {
           var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = t; b.setAttribute('aria-pressed', ans[step] === t ? 'true' : 'false');
           b.addEventListener('click', function () {
-            firstTouch(form); if (window.ColonyTrack) window.ColonyTrack.formStart('intake_stepper');
+            firstTouch(form); if (window.ColonyTrack) { window.ColonyTrack.formStart('stepper', X().region ? X().region(A) : ''); window.ColonyTrack.formStep('stepper', step + 1, t); }
             ans[step] = t; b.setAttribute('aria-pressed', 'true');
             setTimeout(function () { step++; render(); var f = step < 2 ? q('.chip', opts) : q('#name'); if (f) f.focus({ preventScroll: true }); }, 170);
           });
@@ -183,7 +202,7 @@
     }
     back.addEventListener('click', function () { if (step > 0) { step--; render(); var c = q('.chip', opts); if (c) c.focus({ preventScroll: true }); } });
     render();
-    wireForm(form, { name: 'intake_stepper', caseType: function () { return ans[0] || ''; }, hurt: function () { return ans[1] || ''; },
+    wireForm(form, { name: 'stepper', stepsTotal: 3, stepsDone: function () { return ans.filter(Boolean).length + 1; }, caseType: function () { return ans[0] || ''; }, hurt: function () { return ans[1] || ''; },
       onDone: function () { back.hidden = true; lab.textContent = 'Done'; },
       reset: function () { step = 0; ans = []; form.hidden = true; q('#name').value = ''; q('#phone').value = ''; render(); } });
   }
@@ -202,7 +221,7 @@
 
   function init() {
     if (MODE === 'embed') { useEmbed(); return; }
-    qa('form[data-lead-form]').forEach(function (f) { if (f.id === 'lead') return; wireForm(f, { name: f.getAttribute('data-form-name') || 'lead_form' }); });
+    qa('form[data-lead-form]').forEach(function (f) { if (f.id === 'lead') return; wireForm(f, {}); });
     initStepper();
   }
   if (document.readyState !== 'loading') init(); else document.addEventListener('DOMContentLoaded', init);

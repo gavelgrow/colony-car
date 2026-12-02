@@ -5,7 +5,7 @@
    - The choice is stored for 12 months (localStorage, with an expiry). */
 (function () {
   var C = window.COLONY_CONFIG || {}, KEY = C.consentStorageKey || 'colony_consent_v1';
-  var d = document, mem = null, listeners = [];
+  var d = document, mem = null, listeners = [], stamp = null;
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   window.gtag('consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
@@ -21,18 +21,18 @@
       var raw = localStorage.getItem(KEY); if (!raw) return mem;
       var o = JSON.parse(raw);
       if (!o || (o.v !== 'granted' && o.v !== 'denied') || !o.exp || o.exp < Date.now()) { localStorage.removeItem(KEY); return null; }
-      return o.v;
+      stamp = o.t || null; return o.v;
     } catch (e) { return mem; }
   }
   function write(v) {
     mem = v;
     var exp = new Date(); exp.setMonth(exp.getMonth() + (C.consentMonths || 12));
-    try { localStorage.setItem(KEY, JSON.stringify({ v: v, exp: exp.getTime() })); } catch (e) {}
+    stamp = new Date().toISOString(); try { localStorage.setItem(KEY, JSON.stringify({ v: v, exp: exp.getTime(), t: stamp })); } catch (e) {}
   }
   function state() { return signal() ? 'denied' : read(); }     /* 'granted' | 'denied' | null */
 
   function clearCookies() {
-    try { localStorage.removeItem('colony_ft'); localStorage.removeItem('colony_lt'); } catch (e) {}
+    try { localStorage.removeItem('colony_ft'); localStorage.removeItem('colony_lt'); sessionStorage.removeItem('colony_sid'); } catch (e) {}
     var names = d.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); });
     var host = location.hostname.split('.'), doms = [location.hostname];
     for (var i = 1; i < host.length - 1; i++) doms.push('.' + host.slice(i).join('.'));
@@ -93,6 +93,7 @@
 
   window.ColonyConsent = {
     state: state, signal: signal, mount: mount,
+    info: function () { read(); return { state: state(), ts: stamp, version: C.consentVersion || 'v1' }; },
     set: set,
     onGrant: function (f) { if (state() === 'granted') f(); else listeners.push(f); }
   };

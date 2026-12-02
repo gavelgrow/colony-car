@@ -17,26 +17,33 @@
     return;
   }
 
-  /* ---------------- attribution: stored and sent only after Accept ---------------- */
+  /* ---------------- TIER 2: attribution, stored and sent only after Accept ---------------- */
   var SIG = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'msclkid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
   function put(k, v, days) { try { localStorage.setItem(k, JSON.stringify({ v: v, exp: Date.now() + days * 864e5 })); } catch (e) {} }
   function get(k) { try { var o = JSON.parse(localStorage.getItem(k) || 'null'); if (!o || !o.exp || o.exp < Date.now()) { localStorage.removeItem(k); return null; } return o.v; } catch (e) { return null; } }
-  function purge() { try { localStorage.removeItem(KF); localStorage.removeItem(KL); } catch (e) {} }
-  function touch() {
+  function purge() { try { localStorage.removeItem(KF); localStorage.removeItem(KL); sessionStorage.removeItem('colony_sid'); } catch (e) {} }
+  function hostPath(u) { try { var x = new URL(u); return (x.origin + x.pathname).slice(0, 512); } catch (e) { return ''; } }
+  /* In-memory only: what this page view arrived with. Nothing is written until Accept, and nothing survives a page change. */
+  var landing = (function () {
     var q = new URLSearchParams(location.search), t = {}, sig = false;
     SIG.forEach(function (k) { var v = q.get(k); if (v) { t[k] = v.slice(0, 512); sig = true; } });
     t.landing_page = (location.origin + location.pathname).slice(0, 512);
-    try { if (document.referrer && new URL(document.referrer).hostname !== location.hostname) { t.referrer = document.referrer.slice(0, 512); } } catch (e) {}
+    try { if (document.referrer && new URL(document.referrer).hostname !== location.hostname) t.referrer = hostPath(document.referrer); } catch (e) {}
     return { t: t, sig: sig };
+  })();
+  function sid() {
+    try { var v = sessionStorage.getItem('colony_sid'); if (!v) { v = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now().toString(36); sessionStorage.setItem('colony_sid', v); } return v; } catch (e) { return ''; }
   }
   function record() {
     if (!granted()) { purge(); return; }
-    var x = touch();
-    if (!get(KF)) { x.t.first_touch_at = new Date().toISOString(); put(KF, x.t, 90); }
-    if (x.sig) put(KL, x.t, 30);
+    var t = {}, k; for (k in landing.t) t[k] = landing.t[k];
+    if (!get(KF)) { t.ts = new Date().toISOString(); put(KF, t, 90); }
+    if (landing.sig) put(KL, t, 30);
+    sid();
   }
   if (!granted()) purge();
   if (window.ColonyConsent) window.ColonyConsent.onGrant(record);
+  function cookie(n) { var m = d.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
 
   /* ---------------- Turnstile (lazy, shared script) ---------------- */
   var tsLoad = null;
@@ -58,7 +65,8 @@
     var nm = form.querySelector('[data-name]'), ph = form.querySelector('[data-phone]'), msg = form.querySelector('[data-msg]'), hp = form.querySelector('[data-hp]'),
         btn = form.querySelector('button[type=submit]'), ferr = form.querySelector('[data-ferr]'), box = form.querySelector('[data-ts]'), stat = form.querySelector('[data-status]'),
         done = d.getElementById(form.getAttribute('data-lead')), label = btn.textContent;
-    var started = 0, busy = false, wid = null, pending = null, warm = null;
+    var started = 0, busy = false, wid = null, pending = null, warm = null, lastStatus = 0;
+    function fire(name, extra) { var dt = { formId: form.getAttribute('data-lead'), formName: form.getAttribute('data-form-name') || 'form' }, k; for (k in (extra || {})) dt[k] = extra[k]; d.dispatchEvent(new CustomEvent('colony:' + name, { detail: dt })); }
 
     function fld(el) { return el.closest('.field'); }
     function mark(el, bad, text) {
@@ -106,7 +114,7 @@
     form.addEventListener('focusin', function once() {
       form.removeEventListener('focusin', once);
       started = Date.now();
-      d.dispatchEvent(new CustomEvent('colony:form-start', { detail: { formId: form.getAttribute('data-lead') } }));
+      fire('form-start');
       warmUp().catch(function () { warm = null; });
     });
 
@@ -115,37 +123,48 @@
 
     function validate() {
       var bad = null;
-      if (!nm.value.trim()) { mark(nm, true); bad = bad || nm; } else mark(nm, false);
-      if (digits().length !== 10) { mark(ph, true); bad = bad || ph; } else mark(ph, false);
+      if (!nm.value.trim()) { mark(nm, true); bad = bad || nm; fire('form-error', { field: 'first_name', code: 'required' }); } else mark(nm, false);
+      if (digits().length !== 10) { mark(ph, true); bad = bad || ph; fire('form-error', { field: 'phone', code: ph.value.trim() ? 'invalid' : 'required' }); } else mark(ph, false);
       if (bad) bad.focus();
       return !bad;
     }
 
+    function trackIds() { return (window.ColonyTrack && window.ColonyTrack.ids && window.ColonyTrack.ids()) || {}; }
     function body(tok) {
-      var parts = nm.value.trim().split(/\s+/), b = { orgSlug: F.slug, firstName: parts[0], phone: ph.value.trim(), hp: hp ? hp.value : '', elapsedMs: started ? Date.now() - started : 0 };
+      var X = window.ColonyCtx, parts = nm.value.trim().split(/\s+/), user = msg && msg.value.trim() ? msg.value.trim() : '';
+      var secs = started ? Math.max(0, Math.round((Date.now() - started) / 1000)) : 0, fname = form.getAttribute('data-form-name') || 'form', fpos = form.getAttribute('data-form-position') || '';
+      var b = { orgSlug: F.slug, firstName: parts[0], phone: ph.value.trim(), hp: hp ? hp.value : '', elapsedMs: started ? Date.now() - started : 0 };
       if (parts.length > 1) b.lastName = parts.slice(1).join(' ');
-      if (msg && msg.value.trim()) b.message = msg.value.trim();
       if (tok) b.turnstileToken = tok;
-      if (granted()) {                                         /* only after Accept */
-        var u = location.origin + location.pathname, f = get(KF), l = get(KL) || f;
-        b.pageUrl = u; b.formUrl = u;
+      /* TIER 1: always sent (decliners included). Page and form context only: no IDs, no cookies, no storage. */
+      var u = X.pageUrl(); b.pageUrl = u; b.formUrl = u;
+      b.attribution = { first: { landing_page: u } };          /* the platform fills leads.landing_page only from attribution.first.landing_page */
+      var L = ['Page: ' + X.path(), 'Site version: ' + X.siteVersion, 'Page type: ' + X.pageType(), 'Form: ' + fname + (fpos ? ' (' + fpos + ')' : ''), 'Device: ' + X.device() + ' (viewport ' + X.viewportW() + 'px)', 'Time to submit: ' + secs + 's', 'Steps completed: 1 of 1', 'Message provided: ' + (user ? 'yes' : 'no')];
+      if (granted()) {                                         /* TIER 2: only after Accept */
+        var f = get(KF), l = get(KL) || f, ids = trackIds(), ci = window.ColonyConsent.info();
         if (f) {
           b.attribution = { first: f, last: l };
           ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (f[k]) b[k] = f[k]; });
         }
+        L.push('--- tracking (visitor accepted) ---', 'Session: ' + sid(), 'GA client id: ' + (ids.ga_client_id || ''), 'GA session id: ' + (ids.ga_session_id || ''),
+               'Clarity: ' + (ids.clarity || cookie('_clck').split('|')[0] || ''), 'CallRail session: ' + (ids.callrail || cookie('calltrk_session_id') || ''),
+               'Language: ' + (navigator.language || ''), 'Timezone: ' + ((window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''),
+               'Consent: accepted ' + (ci.ts || '') + ' (' + ci.version + ')');
+        if (f) L.push('First touch: ' + (f.ts || '') + ' ' + (f.landing_page || '') + (f.gclid ? ' gclid' : '') , 'Referrer: ' + ((f.referrer) || ''));
       }
+      b.message = (X.test ? 'TEST LEAD (do not call)\n' : '') + (user ? user + '\n\n' : '') + L.join('\n');
       return b;
     }
 
     function success(dup) {
-      busyOn(false);
+      busyOn(false); var dg = digits();
       done.querySelector('[data-dn]').textContent = nm.value.trim().split(/\s+/)[0];
-      var dg = digits(); done.querySelector('[data-dp]').textContent = '(' + dg.slice(0, 3) + ') ' + dg.slice(3, 6) + '-' + dg.slice(6);
+      done.querySelector('[data-dp]').textContent = '(' + dg.slice(0, 3) + ') ' + dg.slice(3, 6) + '-' + dg.slice(6);
       form.hidden = true; done.classList.add('show'); done.focus();
-      if (!dup && !simulate) d.dispatchEvent(new CustomEvent('colony:lead', { detail: { formId: form.getAttribute('data-lead') } }));
+      if (!dup && !simulate) fire('lead', { phone: dg });
     }
     function problem(kind, json) {
-      busyOn(false); resetTS();
+      busyOn(false); resetTS(); fire('form-api-error', { status: kind === 'verify' && !lastStatus ? 'turnstile' : lastStatus });
       if (kind === 'field') {
         var m = (json && json.error) || '', hit = null;
         if (/firstName/i.test(m)) { mark(nm, true, 'Please enter your first name.'); hit = nm; }
@@ -163,6 +182,7 @@
       clearFail();
       if (!validate()) return;
       if (!started) started = Date.now() - 2000;
+      lastStatus = 0; fire('form-attempt');
       busyOn(true);
       if (simulate) { setTimeout(function () { success(false); }, 500); return; }
       token().then(function (tok) {
@@ -171,12 +191,13 @@
           .then(function (r) { clearTimeout(to); return r.json().catch(function () { return null; }).then(function (j) { return { s: r.status, j: j }; }); },
                 function (err) { clearTimeout(to); throw err; });
       }).then(function (r) {
+        lastStatus = r.s;
         if (r.s >= 200 && r.s < 300 && r.j && r.j.success !== false) return success(!!r.j.deduplicated);
         if (r.s === 400) return problem('field', r.j);
         if (r.s === 403 && r.j && r.j.code === 'turnstile_failed') return problem('verify');
         if (r.s === 429) return problem('rate');
         return problem('other');
-      }).catch(function (err) { problem(err && /^ts-/.test(err.message) ? 'verify' : 'other'); });
+      }).catch(function (err) { lastStatus = 0; problem(err && /^ts-/.test(err.message) ? 'verify' : 'other'); });
     });
   }
 
