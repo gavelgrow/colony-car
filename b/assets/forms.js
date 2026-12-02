@@ -92,8 +92,10 @@
     return L.join('\n');
   }
   function buildPayload(d, token) {
-    var p = { orgSlug: F.slug, firstName: d.name, phone: d.phone, pageUrl: pageUrl(), formUrl: pageUrl(),
+    var parts = String(d.name || '').trim().split(/\s+/), first = parts.shift() || '', last = parts.join(' ');   // first word = firstName, the rest = lastName (same as Version A)
+    var p = { orgSlug: F.slug, firstName: first, phone: d.phone, pageUrl: pageUrl(), formUrl: pageUrl(),
       turnstileToken: token || undefined, hp: d.hp || '', elapsedMs: Math.max(0, Date.now() - (d.started || Date.now())) };
+    if (last) p.lastName = last.slice(0, 120);
     if (d.caseType) p.caseType = d.caseType;
     p.message = notesFor(d);
     var a = attributionFor();
