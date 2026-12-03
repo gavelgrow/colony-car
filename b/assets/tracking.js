@@ -39,7 +39,7 @@
   };
   function common() { var X = window.ColonyCtx; return { site_version: X.siteVersion(), page_type: X.pageType(), page_variant: X.pageVariant() }; }
 
-  /* ---------- GA4 / Ads / Clarity / CallRail loader (after Accept only) ---------- */
+  /* ---------- GA4 / Ads / Clarity loader (after Accept only) ---------- */
   var ga = { client: '', session: '' };
   function addScript(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
   function granted() { return !!(C.trackingEnabled && window.ColonyConsent && window.ColonyConsent.state() === 'granted'); }
@@ -63,7 +63,6 @@
         t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', ids.clarity);
       window.clarity('consentv2', { ad_Storage: 'granted', analytics_Storage: 'granted' });
     }
-    addScript(ids.callrailSwap);
     startMeters();
   }
 
@@ -95,7 +94,7 @@
     var ci = (window.ColonyConsent.info && window.ColonyConsent.info()) || {}, tz = '';
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     return { session_id: sessionId(), ga_client_id: ga.client, ga_session_id: ga.session,
-      clarity_session: (cookie(/(?:^|;\s*)_clck=([^;^]*)/) || '').split('|')[0], callrail_session: cookie(/(?:^|;\s*)calltrk_session_id=([^;]*)/),
+      clarity_session: (cookie(/(?:^|;\s*)_clck=([^;^]*)/) || '').split('|')[0],
       language: navigator.language || '', timezone: tz, consent_ts: ci.ts || '', consent_version: ci.version || '' };
   }
   window.ColonyAttr = {

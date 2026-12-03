@@ -7,7 +7,6 @@ window.COLONY_CONFIG = {
   ga4: 'G-PE176XX9Q9',
   googleAds: 'AW-18359050226',
   clarity: 'xyyikhrepy',
-  callrailSwap: 'https://cdn.callrail.com/companies/766607142/8c68cad5240259b20bed/12/swap.js',
   /* NOT loaded here on purpose: GTM-N2B8TXFQ waits on Complianz and would never fire on this host. */
 
   consentStorageKey: 'colony_consent_v1',
@@ -22,13 +21,11 @@ window.COLONY_CONFIG = {
   pageVariant: 'default',
   versionTag: 'a',
 
-  /* Call numbers: CallRail's tracked pool. The pages show the main line; swap.js (loaded only after Accept)
-     swaps it for a pool number because 866-265-6699 is a swap target. */
+  /* Call number: Version A's own static CallRail number. Calls are attributed by NUMBER (A = (310) 872-1733), so no swap script is loaded
+     and the CallRail pool is not used on these pages. Version B has its own number. */
   callNumbers: {
-    display: '(866) 265-6699',      /* visible default: ordinary spaces, so CallRail swap.js can match and swap it */
-    tel: '+18662656699',            /* tel: links stay on the main line; swap.js rewrites them after consent */
-    /* Later: per-version tracked numbers. Leave null until Abram/CallRail provide them. */
-    perVersion: { a: null, b: null }
+    display: '(310) 872-1733',
+    tel: '+13108721733'
   },
 
   /* Where the production site lives. A is the root, B is under /b/. No CNAME file yet (the parent session handles hosting). */

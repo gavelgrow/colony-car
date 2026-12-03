@@ -5,7 +5,7 @@
                 Turnstile loads on the FIRST interaction with a form, never on page load.
    Consent: before Accept only the plain fields are sent. After Accept the page URL and first/last touch attribution are added. */
 (function () {
-  var C = window.COLONY_CONFIG || {}, F = C.form || {}, d = document, TELD = (C.callNumbers || {}).display || '(866) 265-6699', TELH = (C.callNumbers || {}).tel || '+18662656699';
+  var C = window.COLONY_CONFIG || {}, F = C.form || {}, d = document, TELD = (C.callNumbers || {}).display || '(310) 872-1733', TELH = (C.callNumbers || {}).tel || '+13108721733';
   var KF = 'colony_ft', KL = 'colony_lt';
   function granted() { return !!(window.ColonyConsent && window.ColonyConsent.state() === 'granted'); }
 
@@ -147,7 +147,7 @@
           ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (f[k]) b[k] = f[k]; });
         }
         L.push('--- tracking (visitor accepted) ---', 'Session: ' + sid(), 'GA client id: ' + (ids.ga_client_id || ''), 'GA session id: ' + (ids.ga_session_id || ''),
-               'Clarity: ' + (ids.clarity || cookie('_clck').split('|')[0] || ''), 'CallRail session: ' + (ids.callrail || cookie('calltrk_session_id') || ''),
+               'Clarity: ' + (ids.clarity || cookie('_clck').split('|')[0] || ''),
                'Language: ' + (navigator.language || ''), 'Timezone: ' + ((window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''),
                'Consent: accepted ' + (ci.ts || '') + ' (' + ci.version + ')');
         if (f) L.push('First touch: ' + (f.ts || '') + ' ' + (f.landing_page || '') + (f.gclid ? ' gclid' : '') , 'Referrer: ' + ((f.referrer) || ''));

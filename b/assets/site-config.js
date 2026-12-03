@@ -6,8 +6,7 @@ window.COLONY_CONFIG = {
     ga4: 'G-PE176XX9Q9',
     ads: 'AW-18359050226',
     adsLabel: 'URXjCOCggN4cEPK_o7JE',   // existing secondary conversion (generate_lead). Fired directly after consent + successful submit; skipped for ?gg_test=1
-    clarity: 'xyyikhrepy',
-    callrailSwap: 'https://cdn.callrail.com/companies/766607142/8c68cad5240259b20bed/12/swap.js'
+    clarity: 'xyyikhrepy'
     // GTM-N2B8TXFQ is deliberately NOT loaded here: its triggers wait on Complianz, which does not exist on this host.
   },
   site: { host: 'losangeles.colonylaw.com', basePath: '/b/' },   // production home of version B (A is at the root). No CNAME file yet.
@@ -25,11 +24,7 @@ window.COLONY_CONFIG = {
   consent: { storageKey: 'colony_consent_v1', months: 12, honorGPC: true, honorDNT: true },
   versionTag: 'b',                                   // site_version on every event and lead (A = 'a', B = 'b')
   callNumbers: {
-    display: '(866) 265-6699', tel: '+18662656699',  // exact visible text + tel: href used on every page
-    // Visible default stays the main number so CallRail swap.js (after consent) can replace it. swap.js matches
-    // digits with the pattern (xxx) xxx-xxxx, so the visible text must keep ordinary spaces.
-    versionA: '__SET_CALL_NUMBER_A__',               // PLACEHOLDER: per-version CallRail tracked numbers (not decided; none created)
-    versionB: '__SET_CALL_NUMBER_B__'
+    display: '(310) 294-8479', tel: '+13102948479'    // Version B's own static CallRail number: calls are attributed by number, no swap script on these pages
   },
   privacyPolicyUrl: 'https://colonylaw.com/privacy-policy/'         // set by the build (PRIVACY_URL in _build/build.py)
 };

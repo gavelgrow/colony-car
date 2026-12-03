@@ -1,9 +1,9 @@
 /* Consent-gated tracking. Runs only after ColonyConsent reports 'granted'. Event map: see TRACKING-MAP-A.md.
-   Loads: GA4 + Google Ads tag (gtag.js), Microsoft Clarity, CallRail swap.js. NOT the GTM container.
+   Loads: GA4 + Google Ads tag (gtag.js) and Microsoft Clarity. NOT the GTM container, NOT CallRail (this version's number is static).
    Every event carries site_version, page_type and page_variant. Tracking failures are silent: nothing here can block a form or a link. */
 (function () {
   var C = window.COLONY_CONFIG || {}, X = window.ColonyCtx || { test: false, pageType: function () { return 'page'; }, attorney: function () { return ''; } }, loaded = false, d = document;
-  var ids = { ga_client_id: '', ga_session_id: '', clarity: '', callrail: '' };
+  var ids = { ga_client_id: '', ga_session_id: '', clarity: '' };
 
   function base() { return { site_version: X.siteVersion || 'a', page_type: X.pageType(), page_variant: X.pageVariant || 'default', page: location.pathname }; }
   function ev(name, params) {
@@ -33,7 +33,6 @@
     if (loaded) return; loaded = true;
     var b = base(), cfg = { site_version: b.site_version, page_type: b.page_type, page_variant: b.page_variant };
     if (X.test) { cfg.traffic_type = 'internal'; cfg.debug_mode = true; }            /* ?gg_test=1: keeps test traffic out of reports */
-    if (C.callrailSwap && !X.test) script(C.callrailSwap);
     window.gtag('js', new Date());
     if (C.ga4) {
       script('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.ga4));

@@ -6,8 +6,8 @@
    To change where data goes, edit ONLY ColonyForms.submit / sendLead below. */
 (function () {
   var C = window.COLONY_CONFIG || {}, F = C.form || {}, MODE = F.mode || 'mock';
-  var TEL = (C.callNumbers && C.callNumbers.tel) || '+18662656699';
-  var TELD = (C.callNumbers && C.callNumbers.display) || '(866) 265-6699';
+  var TEL = (C.callNumbers && C.callNumbers.tel) || '+13102948479';
+  var TELD = (C.callNumbers && C.callNumbers.display) || '(310) 294-8479';
 
   /* ---------- helpers ---------- */
   function fmt(v) { var d = v.replace(/\D/g, ''); if (d.length && d[0] === '1') d = d.slice(1); d = d.slice(0, 10); if (d.length < 4) return d; if (d.length < 7) return '(' + d.slice(0, 3) + ') ' + d.slice(3); return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6); }
@@ -86,7 +86,7 @@
     var e = window.ColonyAttr && window.ColonyAttr.extra && window.ColonyAttr.extra();
     if (e) {
       L.push('Analytics (visitor accepted tracking):');
-      [['Session', e.session_id], ['GA client id', e.ga_client_id], ['GA session id', e.ga_session_id], ['Clarity session', e.clarity_session], ['CallRail session', e.callrail_session],
+      [['Session', e.session_id], ['GA client id', e.ga_client_id], ['GA session id', e.ga_session_id], ['Clarity session', e.clarity_session],
         ['Language', e.language], ['Timezone', e.timezone], ['Consent', e.consent_ts ? e.consent_ts + ' (' + e.consent_version + ')' : '']].forEach(function (kv) { if (kv[1]) L.push(kv[0] + ': ' + kv[1]); });
     }
     return L.join('\n');

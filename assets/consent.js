@@ -37,7 +37,7 @@
     var host = location.hostname.split('.'), doms = [location.hostname];
     for (var i = 1; i < host.length - 1; i++) doms.push('.' + host.slice(i).join('.'));
     names.forEach(function (n) {
-      if (!/^(_ga|_gid|_gcl|_gac|_clck|_clsk|CLID|SM|MR|ANONCHK|calltrk|_cltk|__cf_bm_cr)/i.test(n) && !/^(_ga|_gcl|_clck|_clsk)/.test(n)) return;
+      if (!/^(_ga|_gid|_gcl|_gac|_clck|_clsk|CLID|SM|MR|ANONCHK|_cltk|__cf_bm_cr)/i.test(n) && !/^(_ga|_gcl|_clck|_clsk)/.test(n)) return;
       doms.forEach(function (dm) { d.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + dm; });
       d.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
     });
